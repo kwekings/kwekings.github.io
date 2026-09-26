@@ -4,6 +4,9 @@ output: html_document
 ---
 
 <!---
+1. Darren Yeo. 2026/2027. Honours Thesis.
+
+2. Intan Krishanty. 2026/2027. MSc Research Project.
 --->
 
 1. Spencer Heng. 2025/2026. Honours Thesis. "Species Diversity and Community Composition across Tree Ontogeny between Native and Exotic Forest Plots."

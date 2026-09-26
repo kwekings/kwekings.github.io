@@ -19,10 +19,14 @@ This project will follow up with previous censuses of stems >/= 5 cm DBH ('trees
 
 This project will undertake a re-survey of the 'Mandai storm forest’ plots. See [Ooi et al. (2026)](/publications.html#OoiEtAl_2025) and [Lai et al. (2022)](/publications.html#HughTanSpecial_LaiEtAl) for more information on these plots. In brief, there are 40 plots measuring 10 x 10 m north and south of Mandai road that were censused annually from 2011--2015 and then once in 2023. A previous student re-censused saplings (1 – 5 cm DBH) in 2025 and compared mortality, growth, and recruitment rates between 2023--2025 versus the earlier years. This new re-census will once again compare these demographic rates but of all stems >/= 1 cm DBH.
 
-_These projects (1) and (2) are suitable as either Final Year Projects (i.e., LSM4288E) under the Life Sciences major or Bachelor of Environmental Studies, or a Masters in Biodiversity Conservation and Sustainability Research Project (i.e., BL5199)._
+## 3. Tree mortality during the 2026-2027 super El Niño year
 
-## 3. Monitoring the effects of non-native oil palm removal and understorey enhancement planting as a forest restoration action
+The Bukit Timah Forest Dynamics Plots were last censused in 2025 (primary forest plot) and 2026 (secondary forest plot). This provides an opportunity to examine mortality rates during the conditions caused by the 2026 "super El Niño", where water stress is expected because of warmer temperatures and drier weather. A novel rapid survey method will be trialed where individuals from the most common species in terms of stem counts will be randomly selected across size classes and the quadrants in the plots. While looking for these specific individual (mapped during the last cenuses), other individuals will be encountered; all encountered individuals will be be assessed as dead or alive. The analysis will be to compare the annualised mortality rate in this rapid survey versus mortality rates from previous censuses, including those that straddle a strong El Niño and those that don’t.
+
+_These projects (1)–(3) are suitable as either Final Year Projects (i.e., LSM4288E) under the Life Sciences major or Bachelor of Environmental Studies, or a Masters in Biodiversity Conservation and Sustainability Research Project (i.e., BL5199)._
+
+## 4. Monitoring the effects of non-native oil palm removal and understorey enhancement planting as a forest restoration action
 
 This project will re-survey treatment-control pairs of plots where non-native oil palm (_Elaeis guineensis_) were removed in treatment plots and in-planted with native tree saplings.
 
-_This project (3) is suitable as a UROPS project._
+_This project (4) is suitable as a UROPS project._
