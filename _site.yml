@@ -16,6 +16,8 @@ navbar:
           href: internships.html
     - text: "Publications"
       href: publications.html
+    - text: "floraSG"
+      href: floraSG.html
 
 output:
   html_document:

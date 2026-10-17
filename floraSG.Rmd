@@ -1,0 +1,46 @@
+---
+title: "floraSG: an R package for the flora of Singapore"
+output:
+    html_document:
+        toc: TRUE
+        toc_float:
+          collapsed: FALSE
+          smooth_scroll: TRUE
+---
+
+My journey as a botanist began when in probably September 2006 I approached A/P Hugh Tan for a Final Year Project. To start me off, he sent me a bunch of Excel spreadsheets to compile together and add in the 2nd edition of the _1001 Garden Plants of Singapore_. In 2009, a year after graduating and into my postgraduate degree, we put out a checklist of the "Total Vascular Plant Flora" of Singapore as an e-publication. It was a bumbling piece of work, with many silly errors, but it was apparently very useful. Nonetheless, I always had two regrets.
+
+First, I was given too much credit for the information in the Checklist. I would describe it as a cut-and-paste job, so the contribution on my part was really limited. I did type out the names in the _1001 Garden Plants_ and add the nomenclatural authorities (and making many mistakes in the process), and also applied updated terminology for non-native status (differentiating 'casuals' versus 'naturalised'; and creating a category for the 'cryptogenic'). People attribute the national conservation status for the native species in the 2009 Checklist to me, but it was supposed to have all come from the 2008 2nd edition of the _Singapore Red Data Book_--so any changes in the status are my errors, not re-assessments!
+
+The second regret is related to the first: the lack of synonyms and bibliography in the Checklist _when Turner (1993) had already compiled much of these and I could have built on it as a base_. If I had provided these things, it would have been easier for others not just to find the names that they were using which might no longer be the accepted name but also check back up on the sources of information.
+
+So I am ever grateful for the opportunity to work with Stuart Lindsay and David Middleton to update the Checklist and add the synonyms and bibliography. Ho Boon Chuan added the bryophytes. With this, it was published as the checklist and bibliography of the land flora of Singapore (Lindsay et al., 2022), or in short the 'FoS Checklist' because it was to form the nomenclatural foundation for the Flora of Singapore (FoS) project. My main contribution this time was to use R Markdown to generate the checklist from a spreadsheet database that Stuart, David, and Boon Chuan maintained.
+
+This `floraSG` R package is a further development by providing everyone an R interface to the FoS checklist. The package bundles a snapshot of the database and provides functions to look up taxon names, retrieve synonyms and information on native and conservation status. The full checklists or subsets can also be generated, either as text approximating the format of Lindsay et al. (2022), or as an Excel file.
+
+The package is maintained by myself, with contributions from Wan Joejyn (who wrote the initial versions of the key functions), Lai Hao Ran, and Sherry Hung. The underlying data continue to be maintained by Stuart, David, and Boon Chuan. This is version `r utils::packageVersion("floraSG")` of the package, last updated on `r format(as.Date(utils::packageDescription("floraSG")$Date), "%d %B %Y")`.
+
+The rest of this page is the package vignette, which demonstrate the main functions with examples.
+
+```{r vignette, echo = FALSE, results = "asis"}
+# Vignette lives in the sister repo; assumes both are cloned side by side
+vignetteLines <- readLines("../floraSG/vignettes/floraSG.Rmd",
+                           encoding = "UTF-8")
+# Drop the vignette's own YAML header (between the first two "---")
+yamlEnd <- which(vignetteLines == "---")[2]
+vignetteBody <- knitr::knit_child(text = vignetteLines[-seq_len(yamlEnd)],
+                                  quiet = TRUE)
+cat(vignetteBody, sep = "\n")
+```
+
+## Epilogue: A package/library as an AI 'Skill'
+
+Work on this package started in 2022, with Joejyn writing the first functions to match names and extract statuses, just before the release of ChatGPT. The boom of generative AI helped me to quickly push this out as a package.
+
+But one might wonder: in the age of AI, is there still a point in writing and maintaining software packages? Why not just give an AI model access to the database and let it do its thing?
+
+Even while the package was still in a messy state pre-release, I was already using it in my other projects by pointing Claude Code to it. The documentation in the package is read by AI, and the functions within help the AI do exactly what I wanted it to do with regards to searching names, extracting statuses, summarising the decisions I need to make to resolve ambiguous cases, etc.
+
+In the terminology of AI harnesses, the package functions like a 'Skill', so that you don't have to craft your prompt from scratch to explain the context and details of what you want it to do. I haven't tested to see if token usage is more or less by pointing Claude Code to use `floraSG` rather than given instructions in a prompt. One future development will be to actually write a Skill for Claude Code or Chat GPT, etc., for direct use, and see how the results compare.
+
+Meanwhile, give it a go yourself: install the R package, and let AI know to use it to clean your names or extract information for you!
