@@ -734,6 +734,79 @@ One close match was found. Please check names_accepted.
 <p>The close matches found are only suggestions, so
 <code>name_final</code> is empty; you need to decide which of the names
 in <code>names_accepted</code> to use (see the next section).</p>
+<p>For a long list with mostly simple typos,
+<code>finalise_oneCloseMatch = TRUE</code> fills <code>name_final</code>
+wherever exactly one close match was found. The
+<code>lookupName_outcome</code> column still flags these rows, so that
+they can be checked:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="st">&quot;Zingiber singapurensis&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="st">&quot;Kopsia singaporensis&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>), <span class="at">finalise_oneCloseMatch =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div
+style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+query
+</th>
+<th style="text-align:left;">
+names_matched
+</th>
+<th style="text-align:left;">
+names_accepted
+</th>
+<th style="text-align:left;">
+lookupName_outcome
+</th>
+<th style="text-align:left;">
+name_final
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Zingiber singapurensis
+</td>
+<td style="text-align:left;">
+Zingiber singapurense Škorničk.
+</td>
+<td style="text-align:left;">
+Zingiber singapurense Škorničk.
+</td>
+<td style="text-align:left;">
+One close match was found and filled in name_final. Please check it.
+</td>
+<td style="text-align:left;">
+Zingiber singapurense Škorničk.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Kopsia singaporensis
+</td>
+<td style="text-align:left;">
+Kopsia singapurensis Ridl.
+</td>
+<td style="text-align:left;">
+Kopsia singapurensis Ridl.
+</td>
+<td style="text-align:left;">
+One close match was found and filled in name_final. Please check it.
+</td>
+<td style="text-align:left;">
+Kopsia singapurensis Ridl.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Queries with several close matches are still left for you to resolve.
+This includes a name that matches both a correctly applied name and a
+misapplied one (<em>auct. non</em>), because the misapplied name points
+to a different taxon.</p>
 <p>Note that <code>lookupName()</code> is internally vectorised; pass to
 it all names in a single call (i.e., do not loop with
 <code>sapply()</code>/<code>lapply()</code>).</p>
@@ -744,10 +817,10 @@ it all names in a single call (i.e., do not loop with
 function, which adds <code>names_matched_woAuthor</code> and
 <code>names_accepted_woAuthor</code> columns by default. It also does
 the same for any columns you specify.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Calophyllum incrassatum&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">dropAuthor</span>() <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(names_accepted_woAuthor)</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Calophyllum wallichianum var. incrassatum&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Calophyllum incrassatum&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">dropAuthor</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(names_accepted_woAuthor)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Calophyllum wallichianum var. incrassatum&quot;</span></span></code></pre></div>
 </div>
 <div id="resolving-ambiguities" class="section level2">
 <h2>Resolving ambiguities</h2>
@@ -756,8 +829,8 @@ name, it leaves <code>name_final</code> blank, and the decision is
 yours. Two common cases, taken from a real plot dataset, are a name too
 badly misspelt to be matched at all, and a name that fits more than one
 taxon:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(<span class="st">&quot;Aprosora frutescens&quot;</span>, <span class="st">&quot;Artocarpus elasticus&quot;</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; Some queries did not produce an unambiguous match. See the lookupName_outcome column.</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(<span class="st">&quot;Aprosora frutescens&quot;</span>, <span class="st">&quot;Artocarpus elasticus&quot;</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; Some queries did not produce an unambiguous match. See the lookupName_outcome column.</span></span></code></pre></div>
 <div
 style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
 <table>
@@ -803,8 +876,7 @@ Artocarpus elasticus
 </td>
 <td style="text-align:left;">
 Artocarpus elasticus Reinw. ex Blume; Artocarpus elasticus auct. non
-Reinw. ex Blume; Artocarpus elasticus Reinw. ex Blume; Artocarpus
-elasticus auct. non Reinw. ex Blume
+Reinw. ex Blume
 </td>
 <td style="text-align:left;">
 Artocarpus elasticus Reinw. ex Blume; Artocarpus scortechinii King
@@ -838,11 +910,11 @@ combining data from multiple sources. The function expects names
 is to chain it after <code>lookupName()</code>, whose
 <code>name_final</code> column (which already carries authority and is
 disambiguated) it reads by default:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(<span class="st">&quot;Palaquium obovatum&quot;</span>, <span class="st">&quot;Ixora lobbii&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">speciesInfo</span>()</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; Warning: Status inferred from infraspecific taxa for 2 name(s): Ixora lobbii</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; Loudon ex King &amp; Gamble; Palaquium obovatum (Griff.) Engl. (see the</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; &#39;Status_Source&#39; column; set infer_from_infraspecific = FALSE to turn this off).</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(<span class="st">&quot;Palaquium obovatum&quot;</span>, <span class="st">&quot;Ixora lobbii&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">speciesInfo</span>()</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; Warning: Status inferred from infraspecific taxa for 2 name(s): Ixora lobbii</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; Loudon ex King &amp; Gamble; Palaquium obovatum (Griff.) Engl. (see the</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; &#39;Status_Source&#39; column; set infer_from_infraspecific = FALSE to turn this off).</span></span></code></pre></div>
 <div
 style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
 <table>
@@ -950,21 +1022,21 @@ classification is returned, with species-level fields
 <p>The <code>lookupName()</code> function on its own does not return a
 list of synonyms; to retrieve them, pass the result to
 <code>speciesInfo(synonyms = TRUE)</code>.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Kopsia singapurensis&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">speciesInfo</span>(<span class="at">synonyms =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(Synonyms) <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; Kopsia macrophylla auct. non Hook.f.;</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; Kopsia fruticosa (Roxb.) A.DC. var. albiflora auct. non (Teijsm. &amp; Binn.) King &amp; Gamble</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Kopsia singapurensis&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="fu">speciesInfo</span>(<span class="at">synonyms =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(Synonyms) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; Kopsia macrophylla auct. non Hook.f.;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; Kopsia fruticosa (Roxb.) A.DC. var. albiflora auct. non (Teijsm. &amp; Binn.) King &amp; Gamble</span></span></code></pre></div>
 </div>
 <div id="exporting-to-excel" class="section level2">
 <h2>Exporting to Excel</h2>
 <p>Export a subset of the flora to an Excel file using
 <code>exportExcel()</code>:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Export the Dipterocarpaceae to Excel</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">exportExcel</span>(<span class="at">data =</span> floraSG<span class="sc">::</span>main[floraSG<span class="sc">::</span>main<span class="sc">$</span>Family <span class="sc">==</span> <span class="st">&quot;Dipterocarpaceae&quot;</span>, ],</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>            <span class="at">file =</span> <span class="st">&quot;Dipterocarpaceae.xlsx&quot;</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>            <span class="at">synonyms =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Export the Dipterocarpaceae to Excel</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">exportExcel</span>(<span class="at">data =</span> floraSG<span class="sc">::</span>main[floraSG<span class="sc">::</span>main<span class="sc">$</span>Family <span class="sc">==</span> <span class="st">&quot;Dipterocarpaceae&quot;</span>, ],</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>            <span class="at">file =</span> <span class="st">&quot;Dipterocarpaceae.xlsx&quot;</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>            <span class="at">synonyms =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p>The output Excel file includes accepted names, synonyms, and
 conservation status by default.</p>
 </div>
@@ -977,9 +1049,9 @@ accepted name, its synonyms and their literature citations, and the
 conservation status. Like <code>speciesInfo()</code>, it reads the
 <code>name_final</code> column of <code>lookupName()</code> by
 default:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Shorea curtisii&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="st">&quot;Shorea curtisii&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div>
 <p><strong>Rubroshorea curtisii</strong> (Dyer ex King) P.S.Ashton &amp;
 J.Heck. In Lindsay et al. (2022) as <em>Shorea curtisii</em> Dyer ex
 King: Ridley, Fl. Malay Penins. 1: 223 (1922); Symington, Foresters’
@@ -998,12 +1070,22 @@ Book, ed. 2: 221 (2008); Turner &amp; Chua, Checkl. Vasc. Pl. Sp. Bukit
 Timah Nat. Res.: 23 (2011); Yee et al., Fl. Singapore 1: 51, fig. 3
 (2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 254, 311
 (2020).</p>
+<p><strong>Rubroshorea curtisii (Dyer ex King) P.S.Ashton &amp; J.Heck.
+subsp. curtisii</strong>. In Lindsay et al. (2022) as <em>Shorea
+curtisii Dyer ex King subsp. curtisii</em>: Ashton, Fl. Males., ser. 1,
+9(2): 541 (1982); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 79,
+128, 224 (2009); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81
+(2019). <strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p>The synonyms come from the Lindsay et al. (2022) checklist bundled
 with the package but updated with status and names used in Middleton et
 al. (2024). Where the accepted name has since changed between 2022 and
 2024, such as for this species, the entry leads with the current
-accepted name, followed by the 2022 entry under the name used then. The
-function is experimental, and its output may change once the full
+accepted name, followed by the 2022 entry under the name used then. A
+species is followed by its infraspecific taxa, as in the published
+checklist; here the conservation status is recorded on the subspecies
+(use <code>include_infraspecific = FALSE</code> for the species alone).
+The function is experimental, and its output may change once the full
 citations can be drawn from the current database.</p>
 </div>
 <div id="checklist-entries-for-a-family" class="section level2">
@@ -1013,15 +1095,15 @@ Dipterocarpaceae, pass all its accepted names in one call. Taxa recorded
 only in cultivation are left out, as they are not in the FoS
 checklist:</p>
 <div style="max-height: 500px; overflow-y: auto;">
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>floraSG<span class="sc">::</span>main <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Family <span class="sc">==</span> <span class="st">&quot;Dipterocarpaceae&quot;</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                <span class="fu">is.na</span>(Excluded_Reason),</span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>                <span class="sc">!</span>Status <span class="sc">%in%</span> <span class="st">&quot;Cultivated Only&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(FullName_withAuthors) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="at">sep =</span> <span class="st">&quot;</span></span>
-<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>floraSG<span class="sc">::</span>main <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Family <span class="sc">==</span> <span class="st">&quot;Dipterocarpaceae&quot;</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                <span class="sc">!</span>Excluded,</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>                <span class="sc">!</span>Status <span class="sc">%in%</span> <span class="st">&quot;Cultivated Only&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(FullName_withAuthors) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="at">sep =</span> <span class="st">&quot;</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
 <p><strong>Anisoptera laevis</strong> Ridl.: Ridley, Fl. Malay Penins.
 1: 219 (1922); Symington, Foresters’ Man. Dipt. [Malayan Forest Rec.
 16]: 205 (1943); Ashton, Fl. Males., ser. 1, 9(2): 335 (1982); Turner et
@@ -1655,31 +1737,31 @@ END OF HIDDEN SECTION -->
 <h3>Native species richness by family</h3>
 <p>Here’s a simple example of using the bundled data with dplyr for
 extracting summary numbers:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;dplyr&#39;</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:stats&#39;:</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:base&#39;:</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co"># Count native species per family (excluding cultivated-only and excluded taxa)</span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>native_richness <span class="ot">&lt;-</span> floraSG<span class="sc">::</span>main <span class="sc">%&gt;%</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>    <span class="fu">is.na</span>(Excluded_Reason) <span class="sc">|</span> Excluded_Reason <span class="sc">==</span> <span class="st">&quot;&quot;</span>,</span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>    Native <span class="sc">==</span> <span class="st">&quot;yes&quot;</span>,</span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>    main_ID <span class="sc">%%</span> <span class="dv">1</span> <span class="sc">==</span> <span class="dv">0</span> <span class="co"># species-level rows only (infraspecific taxa are n.1, n.2, ...)</span></span>
-<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>  <span class="fu">group_by</span>(Family) <span class="sc">%&gt;%</span></span>
-<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>    <span class="at">n_species =</span> <span class="fu">n</span>(),</span>
-<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
-<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_species))</span>
-<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a></span>
-<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="fu">head</span>(native_richness, <span class="dv">10</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;dplyr&#39;</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:stats&#39;:</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:base&#39;:</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co"># Count native species per family (excluding cultivated-only and excluded taxa)</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>native_richness <span class="ot">&lt;-</span> floraSG<span class="sc">::</span>main <span class="sc">%&gt;%</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>    <span class="sc">!</span>Excluded,</span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>    Native <span class="sc">==</span> <span class="st">&quot;yes&quot;</span>,</span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>    main_ID <span class="sc">%%</span> <span class="dv">1</span> <span class="sc">==</span> <span class="dv">0</span> <span class="co"># species-level rows only (infraspecific taxa are n.1, n.2, ...)</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a>  <span class="fu">group_by</span>(Family) <span class="sc">%&gt;%</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a>    <span class="at">n_species =</span> <span class="fu">n</span>(),</span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_species))</span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a><span class="fu">head</span>(native_richness, <span class="dv">10</span>)</span></code></pre></div>
 <div
 style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
 <table>
@@ -1752,18 +1834,18 @@ Apocynaceae
 </tr>
 <tr>
 <td style="text-align:left;">
-Phyllanthaceae
+Moraceae
 </td>
 <td style="text-align:right;">
-65
+63
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Moraceae
+Phyllanthaceae
 </td>
 <td style="text-align:right;">
-64
+63
 </td>
 </tr>
 <tr>
