@@ -56,9 +56,8 @@
   }
 </style>
 <style type="text/css" data-origin="pandoc">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -466,29 +465,30 @@ approached A/P Hugh Tan for a Final Year Project. To start me off, he
 sent me a bunch of Excel spreadsheets to compile together and add in the
 2nd edition of the <em>1001 Garden Plants of Singapore</em>. In 2009, a
 year after graduating and into my postgraduate degree, we put out a
-checklist of the “Total Vascular Plant Flora” of Singapore as an
-e-publication. It was a bumbling piece of work, with many silly errors,
-but it was apparently very useful. Nonetheless, I always had two
-regrets.</p>
-<p>First, I was given too much credit for the information in the
-Checklist. I would describe it as a cut-and-paste job, so the
-contribution on my part was really limited. I did type out the names in
-the <em>1001 Garden Plants</em> and add the nomenclatural authorities
-(and making many mistakes in the process), and also applied updated
-terminology for non-native status (differentiating ‘casuals’ versus
-‘naturalised’; and creating a category for the ‘cryptogenic’). People
-attribute the national conservation status for the native species in the
-2009 Checklist to me, but it was supposed to have all come from the 2008
-2nd edition of the <em>Singapore Red Data Book</em>–so any changes in
-the status are my errors, not re-assessments!</p>
+checklist of the “Total Vascular Plant Flora” of Singapore as an online
+publication. It was a bumbling piece of work, with many errors, but it
+was apparently very useful.</p>
+<p>After the Checklist was published, I had two regrets. First, many
+people misunderstood that I assessed all or some of the species in the
+checklist for their national conservation status, when in fact it was
+supposed to have all come from the 2008 2nd edition of the <em>Singapore
+Red Data Book</em>… so any changes in the status are my errors, not my
+re-assessments! I did type out the names in the <em>1001 Garden
+Plants</em> and add the nomenclatural authorities (and making many
+mistakes in the process), and also applied updated terminology for
+non-native status (differentiating ‘casuals’ versus ‘naturalised’; and
+creating a category for the ‘cryptogenic’), but otherwise my
+contribution was mostly just cutting-and-pasting spreadsheets
+together.</p>
 <p>The second regret is related to the first: the lack of synonyms and
-bibliography in the Checklist <em>when Turner (1993) had already
-compiled much of these and I could have built on it as a base</em>. If I
-had provided these things, it would have been easier for others not just
-to find the names that they were using which might no longer be the
-accepted name but also check back up on the sources of information.</p>
-<p>So I am ever grateful for the opportunity to work with Stuart Lindsay
-and David Middleton to update the Checklist and add the synonyms and
+bibliography in the Checklist <em>when Turner (1993; Gardens’ Bulletin
+45: 1) had already compiled much of these and I could have built on it
+as a base</em>. If I had included these components, it would have been
+easier for others not just to find the names that they were using which
+might no longer be the accepted name but also check back up on the
+sources of information.</p>
+<p>So I am grateful for the opportunity to work with Stuart Lindsay and
+David Middleton to update the Checklist and add the synonyms and
 bibliography. Ho Boon Chuan added the bryophytes. With this, it was
 published as the checklist and bibliography of the land flora of
 Singapore (Lindsay et al., 2022), or in short the ‘FoS Checklist’
@@ -716,15 +716,13 @@ One close match was found. Please check names_accepted.
 Kopsia singaporensis
 </td>
 <td style="text-align:left;">
-Kopsia singapurensis Ridl.; Kopsia singapurensis × fruticosa; Kopsia
-singapurensis Ridl.; Kopsia singapurensis × fruticosa
+Kopsia singapurensis Ridl.
 </td>
 <td style="text-align:left;">
-Kopsia singapurensis × fruticosa; Kopsia singapurensis Ridl.
+Kopsia singapurensis Ridl.
 </td>
 <td style="text-align:left;">
-Multiple possible matching taxa. Please check names_accepted for
-options.
+One close match was found. Please check names_accepted.
 </td>
 <td style="text-align:left;">
 </td>
@@ -842,8 +840,9 @@ is to chain it after <code>lookupName()</code>, whose
 disambiguated) it reads by default:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">lookupName</span>(<span class="fu">c</span>(<span class="st">&quot;Palaquium obovatum&quot;</span>, <span class="st">&quot;Ixora lobbii&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">speciesInfo</span>()</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; Warning: Status inferred from infraspecific taxa for 2 name(s): Ixora lobbii J.Veitch &amp; J.Veitch f.; Palaquium obovatum (Griff.) Engl.</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; (see the &#39;Status_Source&#39; column; set infer_from_infraspecific = FALSE to turn this off).</span></span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; Warning: Status inferred from infraspecific taxa for 2 name(s): Ixora lobbii</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; Loudon ex King &amp; Gamble; Palaquium obovatum (Griff.) Engl. (see the</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; &#39;Status_Source&#39; column; set infer_from_infraspecific = FALSE to turn this off).</span></span></code></pre></div>
 <div
 style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
 <table>
@@ -907,17 +906,16 @@ RDB3 (via infraspecific)
 Ixora lobbii
 </td>
 <td style="text-align:left;">
-Ixora lobbii Loudon ex King &amp; Gamble; Ixora lobbii J.Veitch &amp;
-J.Veitch f. 
+Ixora lobbii Loudon ex King &amp; Gamble
 </td>
 <td style="text-align:left;">
-Ixora lobbii J.Veitch &amp; J.Veitch f. 
+Ixora lobbii Loudon ex King &amp; Gamble
 </td>
 <td style="text-align:left;">
 No conflicts.
 </td>
 <td style="text-align:left;">
-Ixora lobbii J.Veitch &amp; J.Veitch f. 
+Ixora lobbii Loudon ex King &amp; Gamble
 </td>
 <td style="text-align:left;">
 Rubiaceae
@@ -983,10 +981,10 @@ default:</p>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="fu">cat</span>()</span></code></pre></div>
 <p><strong>Rubroshorea curtisii</strong> (Dyer ex King) P.S.Ashton &amp;
-J.Heck. As <em>Shorea curtisii</em> Dyer ex King in Lindsay et
-al. (2022): Ridley, Fl. Malay Penins. 1: 223 (1922); Symington,
-Foresters’ Man. Dipt. [Malayan Forest Rec. 16]: 38 (1943); Keng, Gard.
-Bull. Singapore 28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 541
+J.Heck. In Lindsay et al. (2022) as <em>Shorea curtisii</em> Dyer ex
+King: Ridley, Fl. Malay Penins. 1: 223 (1922); Symington, Foresters’
+Man. Dipt. [Malayan Forest Rec. 16]: 38 (1943); Keng, Gard. Bull.
+Singapore 28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 541
 (1982); Keng, Concise Fl. Singapore, vol. 1, Gymn. Dicot.: 52, fig. 42.3
 (1990); Turner et al., J. Singapore Natl Acad. Sci. 18 &amp; 19: 67
 (1990); Turner, Gard. Bull. Singapore 45: 73 (1993); Turner &amp; Tan in
@@ -1001,12 +999,12 @@ Timah Nat. Res.: 23 (2011); Yee et al., Fl. Singapore 1: 51, fig. 3
 (2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 254, 311
 (2020).</p>
 <p>The synonyms come from the Lindsay et al. (2022) checklist bundled
-with the package but updated with status and final names used in
-Middleton et al. (2024). Where the accepted name has since changed
-between 2022 and 2024, such as for this species, the entry leads with
-the current accepted name, followed by the 2022 entry under the name
-used then. The function is experimental, and its output may change once
-the full citations can be drawn from the current database.</p>
+with the package but updated with status and names used in Middleton et
+al. (2024). Where the accepted name has since changed between 2022 and
+2024, such as for this species, the entry leads with the current
+accepted name, followed by the 2022 entry under the name used then. The
+function is experimental, and its output may change once the full
+citations can be drawn from the current database.</p>
 </div>
 <div id="checklist-entries-for-a-family" class="section level2">
 <h2>Checklist entries for a family</h2>
@@ -1015,9 +1013,9 @@ Dipterocarpaceae, pass all its accepted names in one call. Taxa recorded
 only in cultivation are left out, as they are not in the FoS
 checklist:</p>
 <div style="max-height: 500px; overflow-y: auto;">
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>floraSG<span class="sc">::</span>floraSGDatabase <span class="sc">|&gt;</span></span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>floraSG<span class="sc">::</span>main <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Family <span class="sc">==</span> <span class="st">&quot;Dipterocarpaceae&quot;</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                <span class="fu">is.na</span>(Excluded_Reason) <span class="sc">|</span> Excluded_Reason <span class="sc">==</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                <span class="fu">is.na</span>(Excluded_Reason),</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>                <span class="sc">!</span>Status <span class="sc">%in%</span> <span class="st">&quot;Cultivated Only&quot;</span>) <span class="sc">|&gt;</span></span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(FullName_withAuthors) <span class="sc">|&gt;</span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="fu">speciesPara</span>() <span class="sc">|&gt;</span></span>
@@ -1037,11 +1035,11 @@ Singapore: 38 (1995); Chew et al., Gard. Bull. Singapore 49(2): 181
 ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 13,
 127, 200 (2009). – <em>Anisoptera glabra auct.</em> non Kurz: Ridley, J.
 Straits Branch Roy. Asiat. Soc. 33: 49 (1900). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
-<p><strong>Anisoptera marginata Korth.</strong>: Corner, Gard. Bull.
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Anisoptera marginata</strong> Korth.: Corner, Gard. Bull.
 Singapore, Suppl. 1: 74 (1978); Wong &amp; Ganesan, Fl. Singapore 1: 42
-(2019). <strong>Native</strong>; <strong>NEx</strong> (assessed here,
-2022).</p>
+(2019). <strong>Native</strong>; <strong>NEx</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Anisoptera megistocarpa</strong> Slooten: Burkill, Dict.
 Econ. Prod. Malay Penins. 1: 164 (1935); Symington, Foresters’ Man.
 Dipt. [Malayan Forest Rec. 16]: 207 (1943); Keng, Gard. Bull. Singapore
@@ -1070,55 +1068,8 @@ Data Book: 282 (1994); Tan et al. in Davison et al. (ed.), Singapore Red
 Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl.
 Singapore: 13, 127, 187 (2009); Chong et al., Biodivers. Conserv. 21:
 2594, fig. table S1 (suppl. mat., online) (2012).
-<strong>Native</strong>; <strong>CR</strong> (Chong et al., 2009).</p>
-<p><strong>Anthoshorea bracteolata</strong> (Dyer) P.S.Ashton &amp;
-J.Heck. As <em>Shorea bracteolata</em> Dyer in Lindsay et al. (2022):
-Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Burkill, Dict.
-Econ. Prod. Malay Penins. 2: 2007 (1935); Symington, Foresters’ Man.
-Dipt. [Malayan Forest Rec. 16]: 34 (1943); Keng, Gard. Bull. Singapore
-28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 496 (1982); Keng,
-Concise Fl. Singapore, vol. 1, Gymn. Dicot.: 52 (1990); Turner et al.,
-J. Singapore Natl Acad. Sci. 18 &amp; 19: 67 (1990); Turner, Gard. Bull.
-Singapore 45: 73 (1993); Turner &amp; Tan in Wee &amp; Ng (ed.), First
-Look Biodivers. Singapore: 114 (1994); Ng &amp; Wee (ed.), Singapore Red
-Data Book: 282 (1994); Newman et al., Man. Dipt. Forest.: Singapore: 38
-(1995); Wong et al., Gard. Bull. Singapore 46(2): 75 (1995 [‘1994’]);
-Turner, Gard. Bull. Singapore 47: 190 (1997 [‘1995’]); Chew et al.,
-Gard. Bull. Singapore 49(2): 181 (1999 [‘1997’]); Ashton, Tree Fl. Sabah
-&amp; Sarawak 5: 236 (2004); Boo et al., 1001 Gard. Pl. Singapore (print
-3): 445 (2004 [‘2003’]); Tan et al. in Davison et al. (ed.), Singapore
-Red Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl.
-Singapore: 79, 128, 211 (2009); Soh et al., 1001 Gard. Pl. Singapore
-(Trees etc.): 253, 311 (2020). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
-<p><strong>Anthoshorea gratissima</strong> (Wall. ex Kurz) P.S.Ashton
-&amp; J.Heck. As <em>Shorea gratissima</em> (Wall. ex Kurz) Dyer in
-Lindsay et al. (2022): King, J. Asiat. Soc. Bengal, Pt. 2, Nat. Hist.
-62(2): 115 (1893); Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50
-(1900); Ridley, Fl. Malay Penins. 1: 226 (1922); Burkill, Dict. Econ.
-Prod. Malay Penins. 2: 2011 (1935); Symington, Foresters’ Man. Dipt.
-[Malayan Forest Rec. 16]: 36 (1943); Keng, Gard. Bull. Singapore 28(2):
-250 (1976); Corner, Gard. Bull. Singapore, Suppl. 1: 74 (1978); Ashton,
-Fl. Males., ser. 1, 9(2): 487 (1982); Keng, Concise Fl. Singapore,
-vol. 1, Gymn. Dicot.: 52 (1990); Turner et al., J. Singapore Natl Acad.
-Sci. 18 &amp; 19: 67 (1990); Turner, Gard. Bull. Singapore 45: 73
-(1993); Turner &amp; Tan in Wee &amp; Ng (ed.), First Look Biodivers.
-Singapore: 114 (1994); Ng &amp; Wee (ed.), Singapore Red Data Book: 283
-(1994); Newman et al., Man. Dipt. Forest.: Singapore: 38 (1995); Wong et
-al., Gard. Bull. Singapore 46(2): 76 (1995 [‘1994’]); Turner, Gard.
-Bull. Singapore 47: 191 (1997 [‘1995’]); Turner et al., Gard. Bull.
-Singapore 48: 144 (1998 [‘1996’]); Chew et al., Gard. Bull. Singapore
-49(2): 181 (1999 [‘1997’]); Tan &amp; Lai, Gardenwise 55: 2–3 (2000);
-Ashton, Tree Fl. Sabah &amp; Sarawak 5: 263 (2004); Tan et al. in
-Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008); Chong
-et al., Checkl. Vasc. Pl. Fl. Singapore: 79, 128, 211 (2009); Turner
-&amp; Chua, Checkl. Vasc. Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Wong
-et al., Checkl. Pl. Sp. Nee Soon Swamp For.: 228, 341 (2013); Ho et al.,
-Gard. Bull. Singapore 71(Suppl. 1): 81 (2019). – <em>Hopea gratissima
-Wall., nom. nud.</em>: Wallich, Numer. List no. 960: n/a (1829). –
-<em>Hopea gratissima</em> Wall. ex Kurz: Kurz, J. Asiat. Soc. Bengal,
-Pt. 2, Nat. Hist. 42(2): 61 (1873). <strong>Native</strong>;
-<strong>CR</strong> (Wong et al., 2013).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Cotylelobium lanceolatum</strong> Craib: Ashton, Fl. Males.,
 ser. 1, 9(2): 343 (1982); Turner et al., J. Singapore Natl Acad. Sci. 18
 &amp; 19: 66 (1990); Turner, Gard. Bull. Singapore 45: 72 (1993); Turner
@@ -1135,12 +1086,11 @@ malayanum</em> Slooten: Burkill, Dict. Econ. Prod. Malay Penins. 1: 673
 (1943). – <em>Cotylelobium melanoxylon auct.</em> non (Hook.f.) Pierre:
 Ashton, Fl. Males., ser. 1, 9(2): 341 (1982), p.p.; Turner, Gard. Bull.
 Singapore 47: 186 (1997 [‘1995’]), p.p.. <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Dipterocarpus chartaceus</strong> Symington: Lim et al.,
 Gard. Bull. Singapore 70: 72 (2018). <strong>Native</strong>;
-<strong>CR</strong> (Lim et al., 2018).</p>
-<p><strong>Dipterocarpus condorensis Pierre</strong>: n/a, POWO: n/a
-(n/a).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Dipterocarpus condorensis</strong> Pierre: POWO.</p>
 <p><strong>Dipterocarpus condorensis Pierre subsp. penangianus (Foxw.)
 P.S.Ashton &amp; Luu</strong>: Ashton, Gard. Bull. Singapore 67: 358
 (2015). – <em>Dipterocarpus penangianus</em> Foxw.: Symington,
@@ -1159,10 +1109,11 @@ ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 35,
 127, 204 (2009); Turner &amp; Chua, Checkl. Vasc. Pl. Sp. Bukit Timah
 Nat. Res.: 23 (2011); Yee et al., Fl. Singapore 1: 51 (2019); Ho et al.,
 Gard. Bull. Singapore 71(Suppl. 1): 81 (2019). – <em>Dipterocarpus
-caudatus auct. non Foxw.</em>: Chew et al., Gard. Bull. Singapore 49(2):
+caudatus auct.</em> non Foxw.: Chew et al., Gard. Bull. Singapore 49(2):
 181 (1999 [‘1997’]); Ashton, Tree Fl. Sabah &amp; Sarawak 5: 94 (2004);
 LaFrankie et al., Forest Trees Bukit Timah: 81, 162 (2005).
-<strong>Native</strong>; <strong>EN</strong> (assessed here, 2022).</p>
+<strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Dipterocarpus cornutus</strong> Dyer: King, J. Asiat. Soc.
 Bengal, Pt. 2, Nat. Hist. 62(2): 93 (1893); Ridley, J. Straits Branch
 Roy. Asiat. Soc. 33: 49 (1900); Ridley, Fl. Malay Penins. 1: 215 (1922);
@@ -1181,17 +1132,19 @@ Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore:
 35, 127, 204 (2009); Turner &amp; Chua, Checkl. Vasc. Pl. Sp. Bukit
 Timah Nat. Res.: 23 (2011); Neo et al., Nat. Singapore 6: 277 (2013); Ho
 et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
-<strong>Native</strong>; <strong>CR</strong> (Chong et al., 2009).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Dipterocarpus elongatus</strong> Korth.: Ashton, Fl. Males.,
 ser. 1, 9(2): 312 (1982); Turner, Gard. Bull. Singapore 47: 186 (1997
 [‘1995’]); Ali Ibrahim et al., Gard. Bull. Singapore 49(1): 51 (1998
 [‘1997’]); Chew et al., Gard. Bull. Singapore 49(2): 181 (1999
 [‘1997’]); Tan et al. in Davison et al. (ed.), Singapore Red Data Book,
 ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 36,
-127, 204 (2009). – <em>Dipterocarpus apterus Foxw.</em>: Wong et al.,
+127, 204 (2009). – <em>Dipterocarpus apterus</em> Foxw.: Wong et al.,
 Gard. Bull. Singapore 46(2): 50, 69 (1995 [‘1994’]); Chong et al.,
 Checkl. Vasc. Pl. Fl. Singapore: 35, 127, 241 (2009).
-<strong>Native</strong>; <strong>CR</strong> (Chong et al., 2009).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Dipterocarpus grandiflorus</strong> (Blanco) Blanco: Ridley,
 J. Straits Branch Roy. Asiat. Soc. 33: 49 (1900); Burkill, Dict. Econ.
 Prod. Malay Penins. 1: 843 (1935); Symington, Foresters’ Man. Dipt.
@@ -1208,15 +1161,16 @@ Singapore 46(2): 69 (1995 [‘1994’]); Chew et al., Gard. Bull. Singapore
 Singapore Red Data Book, ed. 2: 27, 221 (2008); Chong et al., Checkl.
 Vasc. Pl. Fl. Singapore: 36, 127, 220 (2009); Soh et al., 1001 Gard. Pl.
 Singapore (Trees etc.): 120, 310 (2020). <strong>Native</strong>;
-<strong>EN</strong> (assessed here, 2022).</p>
-<p><strong>Dipterocarpus kerrii King</strong>: Ridley, Fl. Malay Penins.
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Dipterocarpus kerrii</strong> King: Ridley, Fl. Malay Penins.
 1: 215 (1922); Keng, Gard. Bull. Singapore 28(2): 249 (1976); Ashton,
 Fl. Males., ser. 1, 9(2): 305 (1982); Keng, Concise Fl. Singapore,
 vol. 1, Gymn. Dicot.: 52, fig. 42.2 (1990); Tan et al. in Davison et
 al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008); Chong et al.,
 Checkl. Vasc. Pl. Fl. Singapore: 36, 127, 220 (2009).
-<strong>Native</strong>; <strong>DD</strong> (assessed here, 2022).</p>
-<p><strong>Dipterocarpus kunstleri King</strong>: Chew et al., Gard.
+<strong>Native</strong>; <strong>NEx</strong> (Middleton et al.,
+2024).</p>
+<p><strong>Dipterocarpus kunstleri</strong> King: Chew et al., Gard.
 Bull. Singapore 49(2): 181 (1999 [‘1997’]); Tan et al. in Davison et
 al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008); Chong et al.,
 Checkl. Vasc. Pl. Fl. Singapore: 36, 127, 204 (2009); Neo et al., Nat.
@@ -1226,7 +1180,7 @@ Pl. Singapore (Trees etc.): 120, 310 (2020). – <em>Dipterocarpus
 costulatus auct.</em> non Slooten: Tan et al. in Davison et al. (ed.),
 Singapore Red Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc.
 Pl. Fl. Singapore: 36, 127, 220 (2009). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
+<strong>EN</strong> (Middleton et al., 2024).</p>
 <p><strong>Dipterocarpus palembanicus</strong> Slooten: Ashton, Fl.
 Males., ser. 1, 9(2): 318 (1982); Turner, Gard. Bull. Singapore 47: 187
 (1997 [‘1995’]); Chew et al., Gard. Bull. Singapore 49(2): 181 (1999
@@ -1236,7 +1190,7 @@ Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 36, 127, 204 (2009). –
 <em>Dipterocarpus palembanicus Slooten subsp. palembanicus</em>: Ashton,
 Fl. Males., ser. 1, 9(2): 318 (1982); Ashton, Tree Fl. Sabah &amp;
 Sarawak 5: 120 (2004). <strong>Native</strong>; <strong>CR</strong>
-(Chong et al., 2009).</p>
+(Middleton et al., 2024).</p>
 <p><strong>Dipterocarpus sublamellatus</strong> Foxw.: Symington,
 Foresters’ Man. Dipt. [Malayan Forest Rec. 16]: 92 (1943); Ashton, Fl.
 Males., ser. 1, 9(2): 322 (1982); Turner et al., J. Singapore Natl Acad.
@@ -1253,8 +1207,8 @@ Checkl. Pl. Sp. Nee Soon Swamp For.: 90, 341 (2013); Chen et al., 1001
 Gard. Pl. Singapore, ed. 3: 605, 806 (2015 [but undated]); Chong et al.,
 Plant Ecol. Diversity: 484 (2016); Yee et al., Fl. Singapore 1: 51
 (2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 121, 310
-(2020). <strong>Native</strong>; <strong>EN</strong> (assessed here,
-2022).</p>
+(2020). <strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Dipterocarpus tempehes</strong> Slooten: Ashton, Fl. Males.,
 ser. 1, 9(2): 297 (1982); Lee &amp; Aidi Abdul Ghani, Gard. Bull.
 Singapore 57: 285–287 (2005); Tan et al. in Davison et al. (ed.),
@@ -1262,13 +1216,14 @@ Singapore Red Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc.
 Pl. Fl. Singapore: 36, 127, 204 (2009); Chen et al., 1001 Gard. Pl.
 Singapore, ed. 3: 605, 806 (2015 [but undated]); Soh et al., 1001 Gard.
 Pl. Singapore (Trees etc.): 122, 310 (2020). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Hopea ferruginea</strong> Parijs: Ashton, Fl. Males., ser. 1,
 9(2): 404 (1982); Neo et al., Nat. Singapore 6: 277 (2013); Khoo et al.,
 Gard. Bull. Singapore 70: 61 (2018); Chong et al., Gard. Bull. Singapore
 70(Suppl. 1): 59 (2018); Lim et al., Fl. Singapore 1: 88 (2019); Ho et
 al., Gard. Bull. Singapore 71(Suppl. 1): 81, 120 (2019).
-<strong>Native</strong>; <strong>CR</strong> (assessed here, 2022).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Hopea griffithii</strong> Kurz: Ridley, J. Straits Branch
 Roy. Asiat. Soc. 33: 50 (1900); Symington, Foresters’ Man. Dipt.
 [Malayan Forest Rec. 16]: 127 (1943); Keng, Gard. Bull. Singapore 28(2):
@@ -1287,8 +1242,8 @@ Checkl. Vasc. Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Neo et al., Nat.
 Singapore 7: 102 (2014); Ho et al., Gard. Bull. Singapore 71(Suppl. 1):
 81 (2019). – <em>Hopea pierrei auct.</em> non Hance: Ridley, J. Straits
 Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl. Malay Penins. 1: 238
-(1922), p.p.. <strong>Native</strong>; <strong>CR</strong> (Chong et
-al., 2009).</p>
+(1922), p.p.. <strong>Native</strong>; <strong>EN</strong> (Middleton et
+al., 2024).</p>
 <p><strong>Hopea mengarawan</strong> Miq.: Ridley, J. Straits Branch
 Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl. Malay Penins. 1: 238 (1922);
 Burkill, Dict. Econ. Prod. Malay Penins. 1: 1190 (1935); Symington,
@@ -1311,7 +1266,8 @@ Tan et al. in Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221
 23 (2011), as ‘mengerawan’; Wong et al., Checkl. Pl. Sp. Nee Soon Swamp
 For.: 142, 341 (2013); Neo et al., Nat. Singapore 7: 102 (2014); Ho et
 al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
-<strong>Native</strong>; <strong>EN</strong> (Wong et al., 2013).</p>
+<strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Hopea sangal</strong> Korth.: Symington, Foresters’ Man.
 Dipt. [Malayan Forest Rec. 16]: 141 (1943); Ashton, Fl. Males., ser. 1,
 9(2): 420 (1982); Turner, Gard. Bull. Singapore 45: 73 (1993); Turner
@@ -1327,7 +1283,7 @@ Singapore 1: 88 (2019); Ho et al., Gard. Bull. Singapore 71(Suppl. 1):
 81, 129 (2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 171,
 310 (2020). – <em>Hopea lowii</em> Dyer ex Brandis: Ridley, Fl. Malay
 Penins. 1: 237 (1922). <strong>Native</strong>; <strong>CR</strong>
-(Wong et al., 2013).</p>
+(Middleton et al., 2024).</p>
 <p><strong>Neobalanocarpus heimii</strong> (King) P.S.Ashton: Ashton,
 Fl. Males., ser. 1, 9(2): 388 (1982); Turner et al., J. Singapore Natl
 Acad. Sci. 18 &amp; 19: 67 (1990); Turner, Gard. Bull. Singapore 45: 73
@@ -1338,12 +1294,58 @@ al. in Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008);
 Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 63, 128, 195 (2009); Chen
 et al., 1001 Gard. Pl. Singapore, ed. 3: 700, 807 (2015 [but undated]);
 Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 216, 310 (2020). –
-<em>Balanocarpus heimii King</em>: Keng, Gard. Bull. Singapore 28(2):
+<em>Balanocarpus heimii</em> King: Keng, Gard. Bull. Singapore 28(2):
 249 (1976); Corner, Wayside Trees Malaya, ed. 3, 1: 236 (1988); Boo et
 al., 1001 Gard. Pl. Singapore, ed. 2 (print 1): 523, 776 (2006).
-<strong>Native</strong>; <strong>NEx</strong> (Chong et al., 2009).</p>
+<strong>Native</strong>; <strong>NEx</strong> (Middleton et al.,
+2024).</p>
+<p><strong>Anthoshorea bracteolata</strong> (Dyer) P.S.Ashton &amp;
+J.Heck. In Lindsay et al. (2022) as <em>Shorea bracteolata</em> Dyer:
+Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Burkill, Dict.
+Econ. Prod. Malay Penins. 2: 2007 (1935); Symington, Foresters’ Man.
+Dipt. [Malayan Forest Rec. 16]: 34 (1943); Keng, Gard. Bull. Singapore
+28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 496 (1982); Keng,
+Concise Fl. Singapore, vol. 1, Gymn. Dicot.: 52 (1990); Turner et al.,
+J. Singapore Natl Acad. Sci. 18 &amp; 19: 67 (1990); Turner, Gard. Bull.
+Singapore 45: 73 (1993); Turner &amp; Tan in Wee &amp; Ng (ed.), First
+Look Biodivers. Singapore: 114 (1994); Ng &amp; Wee (ed.), Singapore Red
+Data Book: 282 (1994); Newman et al., Man. Dipt. Forest.: Singapore: 38
+(1995); Wong et al., Gard. Bull. Singapore 46(2): 75 (1995 [‘1994’]);
+Turner, Gard. Bull. Singapore 47: 190 (1997 [‘1995’]); Chew et al.,
+Gard. Bull. Singapore 49(2): 181 (1999 [‘1997’]); Ashton, Tree Fl. Sabah
+&amp; Sarawak 5: 236 (2004); Boo et al., 1001 Gard. Pl. Singapore (print
+3): 445 (2004 [‘2003’]); Tan et al. in Davison et al. (ed.), Singapore
+Red Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl.
+Singapore: 79, 128, 211 (2009); Soh et al., 1001 Gard. Pl. Singapore
+(Trees etc.): 253, 311 (2020). <strong>Native</strong>;
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Rubroshorea curtisii</strong> (Dyer ex King) P.S.Ashton &amp;
+J.Heck. In Lindsay et al. (2022) as <em>Shorea curtisii</em> Dyer ex
+King: Ridley, Fl. Malay Penins. 1: 223 (1922); Symington, Foresters’
+Man. Dipt. [Malayan Forest Rec. 16]: 38 (1943); Keng, Gard. Bull.
+Singapore 28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 541
+(1982); Keng, Concise Fl. Singapore, vol. 1, Gymn. Dicot.: 52, fig. 42.3
+(1990); Turner et al., J. Singapore Natl Acad. Sci. 18 &amp; 19: 67
+(1990); Turner, Gard. Bull. Singapore 45: 73 (1993); Turner &amp; Tan in
+Wee &amp; Ng (ed.), First Look Biodivers. Singapore: 114 (1994); Ng
+&amp; Wee (ed.), Singapore Red Data Book: 282 (1994); Newman et al.,
+Man. Dipt. Forest.: Singapore: 38 (1995); Wong et al., Gard. Bull.
+Singapore 46(2): 76 (1995 [‘1994’]); Chew et al., Gard. Bull. Singapore
+49(2): 181 (1999 [‘1997’]); LaFrankie et al., Forest Trees Bukit Timah:
+83, 165 (2005); Tan et al. in Davison et al. (ed.), Singapore Red Data
+Book, ed. 2: 221 (2008); Turner &amp; Chua, Checkl. Vasc. Pl. Sp. Bukit
+Timah Nat. Res.: 23 (2011); Yee et al., Fl. Singapore 1: 51, fig. 3
+(2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 254, 311
+(2020).</p>
+<p><strong>Rubroshorea curtisii (Dyer ex King) P.S.Ashton &amp; J.Heck.
+subsp. curtisii</strong>. In Lindsay et al. (2022) as <em>Shorea
+curtisii Dyer ex King subsp. curtisii</em>: Ashton, Fl. Males., ser. 1,
+9(2): 541 (1982); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 79,
+128, 224 (2009); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81
+(2019). <strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Richetia gibbosa</strong> (Brandis) P.S.Ashton &amp; J.Heck.
-As <em>Shorea gibbosa</em> Brandis in Lindsay et al. (2022): Ridley, J.
+In Lindsay et al. (2022) as <em>Shorea gibbosa</em> Brandis: Ridley, J.
 Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl. Malay Penins.
 1: 229 (1922); Symington, Foresters’ Man. Dipt. [Malayan Forest Rec.
 16]: 51 (1943); Keng, Gard. Bull. Singapore 28(2): 250 (1976); Ashton,
@@ -1360,33 +1362,43 @@ Sarawak 5: 262 (2004); Tan et al. in Davison et al. (ed.), Singapore Red
 Data Book, ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl.
 Singapore: 79, 128, 211 (2009); Ho et al., Gard. Bull. Singapore
 71(Suppl. 1): 81, 129 (2019). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
-<p><strong>Rubroshorea curtisii</strong> (Dyer ex King) P.S.Ashton &amp;
-J.Heck. As <em>Shorea curtisii</em> Dyer ex King in Lindsay et
-al. (2022): Ridley, Fl. Malay Penins. 1: 223 (1922); Symington,
-Foresters’ Man. Dipt. [Malayan Forest Rec. 16]: 38 (1943); Keng, Gard.
-Bull. Singapore 28(2): 250 (1976); Ashton, Fl. Males., ser. 1, 9(2): 541
-(1982); Keng, Concise Fl. Singapore, vol. 1, Gymn. Dicot.: 52, fig. 42.3
-(1990); Turner et al., J. Singapore Natl Acad. Sci. 18 &amp; 19: 67
-(1990); Turner, Gard. Bull. Singapore 45: 73 (1993); Turner &amp; Tan in
-Wee &amp; Ng (ed.), First Look Biodivers. Singapore: 114 (1994); Ng
-&amp; Wee (ed.), Singapore Red Data Book: 282 (1994); Newman et al.,
-Man. Dipt. Forest.: Singapore: 38 (1995); Wong et al., Gard. Bull.
-Singapore 46(2): 76 (1995 [‘1994’]); Chew et al., Gard. Bull. Singapore
-49(2): 181 (1999 [‘1997’]); LaFrankie et al., Forest Trees Bukit Timah:
-83, 165 (2005); Tan et al. in Davison et al. (ed.), Singapore Red Data
-Book, ed. 2: 221 (2008); Turner &amp; Chua, Checkl. Vasc. Pl. Sp. Bukit
-Timah Nat. Res.: 23 (2011); Yee et al., Fl. Singapore 1: 51, fig. 3
-(2019); Soh et al., 1001 Gard. Pl. Singapore (Trees etc.): 254, 311
-(2020).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Anthoshorea gratissima</strong> (Wall. ex Kurz) P.S.Ashton
+&amp; J.Heck. In Lindsay et al. (2022) as <em>Shorea gratissima</em>
+(Wall. ex Kurz) Dyer: King, J. Asiat. Soc. Bengal, Pt. 2, Nat. Hist.
+62(2): 115 (1893); Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50
+(1900); Ridley, Fl. Malay Penins. 1: 226 (1922); Burkill, Dict. Econ.
+Prod. Malay Penins. 2: 2011 (1935); Symington, Foresters’ Man. Dipt.
+[Malayan Forest Rec. 16]: 36 (1943); Keng, Gard. Bull. Singapore 28(2):
+250 (1976); Corner, Gard. Bull. Singapore, Suppl. 1: 74 (1978); Ashton,
+Fl. Males., ser. 1, 9(2): 487 (1982); Keng, Concise Fl. Singapore,
+vol. 1, Gymn. Dicot.: 52 (1990); Turner et al., J. Singapore Natl Acad.
+Sci. 18 &amp; 19: 67 (1990); Turner, Gard. Bull. Singapore 45: 73
+(1993); Turner &amp; Tan in Wee &amp; Ng (ed.), First Look Biodivers.
+Singapore: 114 (1994); Ng &amp; Wee (ed.), Singapore Red Data Book: 283
+(1994); Newman et al., Man. Dipt. Forest.: Singapore: 38 (1995); Wong et
+al., Gard. Bull. Singapore 46(2): 76 (1995 [‘1994’]); Turner, Gard.
+Bull. Singapore 47: 191 (1997 [‘1995’]); Turner et al., Gard. Bull.
+Singapore 48: 144 (1998 [‘1996’]); Chew et al., Gard. Bull. Singapore
+49(2): 181 (1999 [‘1997’]); Tan &amp; Lai, Gardenwise 55: 2–3 (2000);
+Ashton, Tree Fl. Sabah &amp; Sarawak 5: 263 (2004); Tan et al. in
+Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008); Chong
+et al., Checkl. Vasc. Pl. Fl. Singapore: 79, 128, 211 (2009); Turner
+&amp; Chua, Checkl. Vasc. Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Wong
+et al., Checkl. Pl. Sp. Nee Soon Swamp For.: 228, 341 (2013); Ho et al.,
+Gard. Bull. Singapore 71(Suppl. 1): 81 (2019). – <em>Hopea gratissima
+Wall., nom. nud.</em>: Wallich, Numer. List no. 960 (1829). – <em>Hopea
+gratissima</em> Wall. ex Kurz: Kurz, J. Asiat. Soc. Bengal, Pt. 2, Nat.
+Hist. 42(2): 61 (1873). <strong>Native</strong>; <strong>CR</strong>
+(Middleton et al., 2024).</p>
 <p><strong>Rubroshorea johorensis</strong> (Foxw.) P.S.Ashton &amp;
-J.Heck. As <em>Shorea johorensis</em> Foxw. in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea johorensis</em> Foxw.:
 Ashton, Fl. Males., ser. 1, 9(2): 513 (1982); Chen et al., 1001 Gard.
 Pl. Singapore, ed. 3: 737, 807 (2015 [but undated]); Ganesan et al.,
 Gard. Bull. Singapore 70: 20 (2018). <strong>Native</strong>;
-<strong>CR</strong> (Ganesan et al., 2018).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Rubroshorea leprosula</strong> (Miq.) P.S.Ashton &amp;
-J.Heck. As <em>Shorea leprosula</em> Miq. in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea leprosula</em> Miq.:
 Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl.
 Malay Penins. 1: 222 (1922); Symington, Foresters’ Man. Dipt. [Malayan
 Forest Rec. 16]: 75 (1943); Keng, Gard. Bull. Singapore 28(2): 250
@@ -1407,9 +1419,10 @@ Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Wong et al., Checkl. Pl. Sp.
 Nee Soon Swamp For.: 229, 341 (2013); Yee et al., Fl. Singapore 1: 51
 (2019); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019); Soh et
 al., 1001 Gard. Pl. Singapore (Trees etc.): 254, 311 (2020).
-<strong>Native</strong>; <strong>VU</strong> (Wong et al., 2013).</p>
+<strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Rubroshorea macroptera</strong> (Dyer) P.S.Ashton &amp;
-J.Heck. As <em>Shorea macroptera</em> Dyer in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea macroptera</em> Dyer:
 King, J. Asiat. Soc. Bengal, Pt. 2, Nat. Hist. 62(2): 113 (1893);
 Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl.
 Malay Penins. 1: 225 (1922); Symington, Foresters’ Man. Dipt. [Malayan
@@ -1431,18 +1444,29 @@ Wong &amp; Ganesan, Fl. Singapore 1: 43 (2019); Yee et al., Fl.
 Singapore 1: 51 (2019); Soh et al., 1001 Gard. Pl. Singapore (Trees
 etc.): 255, 311 (2020).</p>
 <p><strong>Rubroshorea macroptera (Dyer) P.S.Ashton &amp; J.Heck. subsp.
-macroptera</strong>. As <em>Shorea macroptera Dyer subsp.
-macroptera</em> in Lindsay et al. (2022): Ashton, Fl. Males., ser. 1,
-9(2): 532 (1982); Newman et al., Man. Dipt. Forest.: Singapore: 38
-(1995); Tan et al. in Davison et al. (ed.), Singapore Red Data Book,
-ed. 2: 221 (2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 79,
-128, 224 (2009); Wong et al., Checkl. Pl. Sp. Nee Soon Swamp For.: 229,
-341 (2013); Neo et al., Nat. Singapore 7: 102 (2014); Wong &amp;
-Ganesan, Fl. Singapore 1: 43 (2019); Ho et al., Gard. Bull. Singapore
-71(Suppl. 1): 81 (2019). <strong>Native</strong>; <strong>VU</strong>
-(Wong et al., 2013).</p>
+macroptera</strong>. In Lindsay et al. (2022) as <em>Shorea macroptera
+Dyer subsp. macroptera</em>: Ashton, Fl. Males., ser. 1, 9(2): 532
+(1982); Newman et al., Man. Dipt. Forest.: Singapore: 38 (1995); Tan et
+al. in Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008);
+Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 79, 128, 224 (2009); Wong
+et al., Checkl. Pl. Sp. Nee Soon Swamp For.: 229, 341 (2013); Neo et
+al., Nat. Singapore 7: 102 (2014); Wong &amp; Ganesan, Fl. Singapore 1:
+43 (2019); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
+<strong>Native</strong>; <strong>VU</strong> (Middleton et al.,
+2024).</p>
+<p><strong>Shorea ochrophloia</strong> Strugnell ex Symington: Ashton,
+Fl. Males., ser. 1, 9(2): 447 (1982); Newman et al., Man. Dipt. Forest.:
+Singapore: 38 (1995); Wong et al., Gard. Bull. Singapore 46(2): 50 (1995
+[‘1994’]); Ali Ibrahim et al., Gard. Bull. Singapore 49(1): 51 (1998
+[‘1997’]); Chew et al., Gard. Bull. Singapore 49(2): 181 (1999
+[‘1997’]); LaFrankie et al., Forest Trees Bukit Timah: 84, 165 (2005);
+Tan et al. in Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221
+(2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 80, 128, 211
+(2009); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Rubroshorea ovalis</strong> (Korth.) P.S.Ashton &amp; J.Heck.
-As <em>Shorea ovalis</em> (Korth.) Blume in Lindsay et al. (2022):
+In Lindsay et al. (2022) as <em>Shorea ovalis</em> (Korth.) Blume:
 Symington, Foresters’ Man. Dipt. [Malayan Forest Rec. 16]: 80 (1943);
 Keng, Gard. Bull. Singapore 28(2): 250 (1976); Ashton, Fl. Males., ser.
 1, 9(2): 548 (1982); Keng, Concise Fl. Singapore, vol. 1, Gymn. Dicot.:
@@ -1452,24 +1476,25 @@ Wee &amp; Ng (ed.), First Look Biodivers. Singapore: 114 (1994); Ng
 &amp; Wee (ed.), Singapore Red Data Book: 283 (1994); Wong et al., Gard.
 Bull. Singapore 46(2): 76 (1995 [‘1994’]); Turner et al., Gard. Bull.
 Singapore 48: 144 (1998 [‘1996’]); Chew et al., Gard. Bull. Singapore
-49(2): 181 (1999 [‘1997’]). – <em>Shorea rigida Brandis</em>: Brandis,
-Hooker’s Icon. Pl. 25(1) [ser. 4, 5(1)]: n/a, fig. pl. 2402 (1895);
-Brandis, J. Linn. Soc., Bot. 31: 102 (1895); Ridley, J. Straits Branch
-Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl. Malay Penins. 1: 223 (1922).
-– <em>Shorea sericea</em> Dyer: Ridley, Fl. Malay Penins. 1: 224
+49(2): 181 (1999 [‘1997’]). – <em>Shorea rigida</em> Brandis: Brandis,
+Hooker’s Icon. Pl. 25(1) [ser. 4, 5(1)], fig. pl. 2402 (1895); Brandis,
+J. Linn. Soc., Bot. 31: 102 (1895); Ridley, J. Straits Branch Roy.
+Asiat. Soc. 33: 50 (1900); Ridley, Fl. Malay Penins. 1: 223 (1922). –
+<em>Shorea sericea</em> Dyer: Ridley, Fl. Malay Penins. 1: 224
 (1922).</p>
 <p><strong>Rubroshorea ovalis (Korth.) P.S.Ashton &amp; J.Heck. subsp.
-ovalis</strong>. As <em>Shorea ovalis (Korth.) Blume subsp. ovalis</em>
-in Lindsay et al. (2022): Ashton, Fl. Males., ser. 1, 9(2): 548 (1982);
+ovalis</strong>. In Lindsay et al. (2022) as <em>Shorea ovalis (Korth.)
+Blume subsp. ovalis</em>: Ashton, Fl. Males., ser. 1, 9(2): 548 (1982);
 Newman et al., Man. Dipt. Forest.: Singapore: 38 (1995); Turner, Gard.
 Bull. Singapore 47: 193 (1997 [‘1995’]); Tan et al. in Davison et
 al. (ed.), Singapore Red Data Book, ed. 2: 221 (2008); Chong et al.,
 Checkl. Vasc. Pl. Fl. Singapore: 80, 128, 211 (2009); Wong et al.,
 Checkl. Pl. Sp. Nee Soon Swamp For.: 229, 341 (2013); Neo et al., Nat.
 Singapore 6: 277 (2013); Neo et al., Nat. Singapore 7: 102 (2014).
-<strong>Native</strong>; <strong>CR</strong> (Wong et al., 2013).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Rubroshorea parvifolia</strong> (Dyer) P.S.Ashton &amp;
-J.Heck. As <em>Shorea parvifolia</em> Dyer in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea parvifolia</em> Dyer:
 Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl.
 Malay Penins. 1: 224 (1922); Symington, Foresters’ Man. Dipt. [Malayan
 Forest Rec. 16]: 137 (1943); Keng, Gard. Bull. Singapore 28(2): 250
@@ -1488,9 +1513,9 @@ Nat. Res.: 23 (2011); Wong et al., Checkl. Pl. Sp. Nee Soon Swamp For.:
 (2019). – <em>Shorea parvifolia Dyer subsp. parvifolia</em>: Newman et
 al., Man. Dipt. Forest.: Singapore: 38 (1995); Turner, Gard. Bull.
 Singapore 47: 193 (1997 [‘1995’]). <strong>Native</strong>;
-<strong>CR</strong> (assessed here, 2022).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Rubroshorea pauciflora</strong> (King) P.S.Ashton &amp;
-J.Heck. As <em>Shorea pauciflora</em> King in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea pauciflora</em> King:
 Ridley, J. Straits Branch Roy. Asiat. Soc. 33: 50 (1900); Ridley, Fl.
 Malay Penins. 1: 228 (1922); Burkill, Dict. Econ. Prod. Malay Penins. 2:
 2020 (1935); Symington, Foresters’ Man. Dipt. [Malayan Forest Rec. 16]:
@@ -1509,9 +1534,10 @@ Checkl. Vasc. Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Wong et al.,
 Checkl. Pl. Sp. Nee Soon Swamp For.: 229, 341 (2013); Neo et al., Nat.
 Singapore 7: 102 (2014); Chong et al., Plant Ecol. Diversity: 484
 (2016); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
-<strong>Native</strong>; <strong>EN</strong> (assessed here, 2022).</p>
+<strong>Native</strong>; <strong>EN</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Rubroshorea platycarpa</strong> (F.Heim) P.S.Ashton &amp;
-J.Heck. As <em>Shorea platycarpa</em> F.Heim in Lindsay et al. (2022):
+J.Heck. In Lindsay et al. (2022) as <em>Shorea platycarpa</em> F.Heim:
 Symington, Foresters’ Man. Dipt. [Malayan Forest Rec. 16]: 88 (1943);
 Keng, Gard. Bull. Singapore 28(2): 252 (1976); Corner, Gard. Bull.
 Singapore, Suppl. 1: 74 (1978); Ashton, Fl. Males., ser. 1, 9(2): 541
@@ -1530,23 +1556,13 @@ et al., Checkl. Pl. Sp. Nee Soon Swamp For.: 229, 342 (2013); Soh et
 al., 1001 Gard. Pl. Singapore (Trees etc.): 255, 311 (2020). –
 <em>Shorea palustris</em> Ridl.: Burkill, Dict. Econ. Prod. Malay
 Penins. 2: 2019 (1935). <strong>Native</strong>; <strong>CR</strong>
-(Wong et al., 2013).</p>
-<p><strong>Shorea ochrophloia</strong> Strugnell ex Symington: Ashton,
-Fl. Males., ser. 1, 9(2): 447 (1982); Newman et al., Man. Dipt. Forest.:
-Singapore: 38 (1995); Wong et al., Gard. Bull. Singapore 46(2): 50 (1995
-[‘1994’]); Ali Ibrahim et al., Gard. Bull. Singapore 49(1): 51 (1998
-[‘1997’]); Chew et al., Gard. Bull. Singapore 49(2): 181 (1999
-[‘1997’]); LaFrankie et al., Forest Trees Bukit Timah: 84, 165 (2005);
-Tan et al. in Davison et al. (ed.), Singapore Red Data Book, ed. 2: 221
-(2008); Chong et al., Checkl. Vasc. Pl. Fl. Singapore: 80, 128, 211
-(2009); Ho et al., Gard. Bull. Singapore 71(Suppl. 1): 81 (2019).
-<strong>Native</strong>; <strong>CR</strong> (Chong et al., 2009).</p>
+(Middleton et al., 2024).</p>
 <p><strong>Shorea sumatrana</strong> (Slooten ex Thorenaar) Desch:
 Ganesan &amp; Ali Ibrahim, Gard. Bull. Singapore 70: 262, fig. 1, 2
 (2018); Wong &amp; Ganesan, Fl. Singapore 1: 43 (2019); Soh et al., 1001
 Gard. Pl. Singapore (Trees etc.): 256, 311 (2020).
-<strong>Native</strong>; <strong>CR</strong> (Ganesan &amp; Ali Ibrahim,
-2018).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 <p><strong>Vatica maingayi</strong> Dyer: Symington, Foresters’ Man.
 Dipt. [Malayan Forest Rec. 16]: 223 (1943); Keng, Gard. Bull. Singapore
 28(2): 252 (1976); Ashton, Fl. Males., ser. 1, 9(2): 369 (1982); Keng,
@@ -1562,14 +1578,14 @@ al. (ed.), Singapore Red Data Book, ed. 2: 222 (2008); Chong et al.,
 Checkl. Vasc. Pl. Fl. Singapore: 89, 128, 213 (2009); Turner &amp; Chua,
 Checkl. Vasc. Pl. Sp. Bukit Timah Nat. Res.: 23 (2011); Ho et al., Gard.
 Bull. Singapore 71(Suppl. 1): 81 (2019). <strong>Native</strong>;
-<strong>CR</strong> (Chong et al., 2009).</p>
-<p><strong>Vatica odorata (Griff.) Symington</strong>: n/a, POWO: n/a
-(n/a). – <em>Sunaptea dyeri (Pierre) Pierre</em>: Ridley, Fl. Malay
-Penins. 1: 240 (1922), as ‘Synaptea’.</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
+<p><strong>Vatica odorata</strong> (Griff.) Symington: POWO. –
+<em>Sunaptea dyeri (Pierre) Pierre</em>: Ridley, Fl. Malay Penins. 1:
+240 (1922), as ‘Synaptea’.</p>
 <p><strong>Vatica odorata (Griff.) Symington subsp. odorata</strong>:
 Khoo et al., Gard. Bull. Singapore 70: 64 (2018); Ho et al., Gard. Bull.
 Singapore 71(Suppl. 1): 81, 120 (2019). <strong>Native</strong>;
-<strong>CR</strong> (assessed here, 2022).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Vatica pauciflora</strong> (Korth.) Blume: Ashton, Fl.
 Males., ser. 1, 9(2): 351 (1982); Keng, Concise Fl. Singapore, vol. 1,
 Gymn. Dicot.: 52, fig. 42.4 (1990); Turner et al., J. Singapore Natl
@@ -1593,12 +1609,12 @@ umbonatus auct.</em> non Hook.f.: Ridley, Fl. Malay Penins. 1: 249
 Prod. Malay Penins. 2: 2225 (1935); Symington, Foresters’ Man. Dipt.
 [Malayan Forest Rec. 16]: 230 (1943); Keng, Gard. Bull. Singapore 28(2):
 252 (1976); Corner, Gard. Bull. Singapore, Suppl. 1: 74 (1978). –
-<em>Vatica stapfiana auct. non (King) Slooten</em>: Chew et al., Gard.
+<em>Vatica stapfiana auct.</em> non (King) Slooten: Chew et al., Gard.
 Bull. Singapore 49(2): 181 (1999 [‘1997’]); Turner &amp; Chua, Checkl.
 Vasc. Pl. Sp. Bukit Timah Nat. Res.: 24 (2011). <strong>Native</strong>;
-<strong>CR</strong> (Wong et al., 2013).</p>
+<strong>CR</strong> (Middleton et al., 2024).</p>
 <p><strong>Vatica ridleyana</strong> Brandis: Brandis, Hooker’s Icon.
-Pl. 25(1) [ser. 4, 5(1)]: n/a, fig. pl. 2401 (1895); Ridley, J. Straits
+Pl. 25(1) [ser. 4, 5(1)], fig. pl. 2401 (1895); Ridley, J. Straits
 Branch Roy. Asiat. Soc. 33: 50 (1900), p.p.; Symington, Foresters’ Man.
 Dipt. [Malayan Forest Rec. 16]: 227 (1943); Keng, Gard. Bull. Singapore
 28(2): 252 (1976); Ashton, Fl. Males., ser. 1, 9(2): 352 (1982); Keng,
@@ -1618,13 +1634,14 @@ Checkl. Pl. Sp. Nee Soon Swamp For.: 257, 342 (2013); Wong &amp;
 Ganesan, Fl. Singapore 1: 42 (2019); Ho et al., Gard. Bull. Singapore
 71(Suppl. 1): 81 (2019). – <em>Pachynocarpus ridleyanus</em> (Brandis)
 J.W.Anderson: Ridley, Fl. Malay Penins. 1: 250 (1922), p.p..
-<strong>Native</strong>; <strong>CR</strong> (Wong et al., 2013).</p>
+<strong>Native</strong>; <strong>CR</strong> (Middleton et al.,
+2024).</p>
 </div>
 <!-- HIDDEN FOR NOW (owner, 2026-10-03): Publication-style checklist export
 
 ## Publication-style checklist export
 
-`style = "publication"` reproduces the structure of the published checklist, reading the Lindsay et al. (2022) snapshot bundled with the package. Rather than the streamlined entry of the simple style, each taxon gets the accepted name followed by its synonyms, each with its full literature citations, then its conservation status and the source of that assessment. Excluded species are listed in their own section.
+`style = "publication"` reproduces the structure of the published checklist from the bundled data, with each entry as `speciesPara()` writes it. Rather than the streamlined entry of the simple style, each taxon gets the accepted name followed by its synonyms, each with its full literature citations, then its conservation status and the source of that assessment. Excluded species are listed in their own section.
 
 
 
@@ -1639,22 +1656,30 @@ END OF HIDDEN SECTION -->
 <p>Here’s a simple example of using the bundled data with dplyr for
 extracting summary numbers:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co"># Count native species per family (excluding cultivated-only and excluded taxa)</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>native_richness <span class="ot">&lt;-</span> floraSG<span class="sc">::</span>main <span class="sc">%&gt;%</span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>    <span class="fu">is.na</span>(Excluded_Reason) <span class="sc">|</span> Excluded_Reason <span class="sc">==</span> <span class="st">&quot;&quot;</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>    Native <span class="sc">==</span> <span class="st">&quot;yes&quot;</span>,</span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>    main_ID <span class="sc">%%</span> <span class="dv">1</span> <span class="sc">==</span> <span class="dv">0</span> <span class="co"># species-level rows only (infraspecific taxa are n.1, n.2, ...)</span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  <span class="fu">group_by</span>(Family) <span class="sc">%&gt;%</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>    <span class="at">n_species =</span> <span class="fu">n</span>(),</span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_species))</span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="fu">head</span>(native_richness, <span class="dv">10</span>)</span></code></pre></div>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;dplyr&#39;</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:stats&#39;:</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:base&#39;:</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co"># Count native species per family (excluding cultivated-only and excluded taxa)</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>native_richness <span class="ot">&lt;-</span> floraSG<span class="sc">::</span>main <span class="sc">%&gt;%</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>    <span class="fu">is.na</span>(Excluded_Reason) <span class="sc">|</span> Excluded_Reason <span class="sc">==</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>    Native <span class="sc">==</span> <span class="st">&quot;yes&quot;</span>,</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>    main_ID <span class="sc">%%</span> <span class="dv">1</span> <span class="sc">==</span> <span class="dv">0</span> <span class="co"># species-level rows only (infraspecific taxa are n.1, n.2, ...)</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>  <span class="fu">group_by</span>(Family) <span class="sc">%&gt;%</span></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>    <span class="at">n_species =</span> <span class="fu">n</span>(),</span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_species))</span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a><span class="fu">head</span>(native_richness, <span class="dv">10</span>)</span></code></pre></div>
 <div
 style="border: 1px solid #ddd; padding: 5px; overflow-x: scroll; width:100%; ">
 <table>
@@ -1698,15 +1723,7 @@ Cyperaceae
 Poaceae
 </td>
 <td style="text-align:right;">
-81
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Annonaceae
-</td>
-<td style="text-align:right;">
-72
+82
 </td>
 </tr>
 <tr>
@@ -1714,7 +1731,15 @@ Annonaceae
 Fabaceae
 </td>
 <td style="text-align:right;">
-72
+73
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Annonaceae
+</td>
+<td style="text-align:right;">
+71
 </td>
 </tr>
 <tr>
@@ -1730,7 +1755,7 @@ Apocynaceae
 Phyllanthaceae
 </td>
 <td style="text-align:right;">
-63
+65
 </td>
 </tr>
 <tr>
@@ -1738,7 +1763,7 @@ Phyllanthaceae
 Moraceae
 </td>
 <td style="text-align:right;">
-62
+64
 </td>
 </tr>
 <tr>
@@ -1800,9 +1825,10 @@ explain the context and details of what you want it to do. I haven’t
 tested to see if token usage is more or less by pointing Claude Code to
 use <code>floraSG</code> rather than given instructions in a prompt. One
 future development will be to actually write a Skill for Claude Code or
-Chat GPT, etc., for direct use, and see how the results compare.</p>
-<p>Meanwhile, give it a go yourself: install the R package, and let AI
-know to use it to clean your names or extract information for you!</p>
+Chat GPT, etc., for direct use, and see how the results compare… but in
+fact, you can probably do that yourself already.</p>
+<p>Give it a go: install the R package, and let AI know to use it to
+clean your names or extract information for you!</p>
 </div>
 
 
